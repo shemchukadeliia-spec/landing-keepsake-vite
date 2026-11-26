@@ -1,0 +1,27 @@
+doctype html
+include ../data/site
+include ../data/works
+include ../data/sections
+include ../mixins/btn
+include ../mixins/icon
+include ../mixins/picture
+include ../mixins/work-card
+include ../mixins/section-title
+include ../mixins/social-list
+html(lang=siteMeta.lang)
+  head
+    block meta
+      meta(charset="utf-8")
+      meta(name="viewport" content="width=device-width, initial-scale=1")
+      meta(name="description" content=siteMeta.description)
+    block title
+      title= siteMeta.title
+    block styles
+      link(rel="stylesheet" href="/src/styles/main.scss")
+  body#top
+    include ../components/header
+    main
+      block content
+    include ../components/footer
+    block scripts
+      script(type="module" src="/src/main.js")

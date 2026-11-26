@@ -1,0 +1,20 @@
+extends ../layouts/main
+
+//- Open Graph додається до block meta, не замінюючи charset і viewport
+block append meta
+  meta(property="og:title" content=siteMeta.title)
+  meta(property="og:description" content=siteMeta.description)
+  meta(property="og:type" content=siteMeta.ogType)
+
+//- Шрифти підключаються перед main.scss
+block prepend styles
+  include ../includes/fonts
+
+block content
+  include ../components/sections/hero
+  include ../components/sections/works
+  include ../components/sections/cta
+  include ../components/sections/services
+  include ../components/sections/stats
+  include ../components/sections/clients
+  include ../components/sections/journal
