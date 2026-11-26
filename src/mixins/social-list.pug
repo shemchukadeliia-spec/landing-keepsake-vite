@@ -1,0 +1,6 @@
+//- Список соцмереж з інлайн-SVG іконками
+mixin social-list(items)
+  .social-list&attributes(attributes)
+    each soc in items
+      a.social-list__link(class=`social-list__link--${soc.name}` href=soc.href aria-label=soc.label)
+        +icon(soc.name, 14)

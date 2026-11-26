@@ -1,0 +1,17 @@
+//- Карточка роботи портфоліо
+mixin work-card(work)
+  a.work-card(href=work.href)
+    +picture({
+      name: work.image,
+      alt: work.alt,
+      className: "work-card__img",
+      widths: [400, 800],
+      width: 800,
+      height: 633,
+      sizes: "(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw",
+    })
+    span.work-card__overlay
+      b.work-card__plus +
+      strong.work-card__title= work.title
+      i.work-card__line
+      small.work-card__cat= work.categoryLabel

@@ -1,0 +1,30 @@
+//- Адаптивне зображення: AVIF → WebP → JPEG; шляхи /src/assets/... обробляє Vite
+mixin picture(img)
+  -
+    const base = '/src/assets/images/';
+    const widths = img.widths || [400, 800];
+    const largest = widths[widths.length - 1];
+    const srcset = (ext) => widths.map((w) => `${base}${img.name}-${w}.${ext} ${w}w`).join(', ');
+  picture
+    source(type="image/avif" srcset=srcset("avif") sizes=img.sizes)
+    source(type="image/webp" srcset=srcset("webp") sizes=img.sizes)
+    if img.lazy === false
+      img(
+        class=img.className
+        src=`${base}${img.name}-${largest}.jpg`
+        alt=img.alt
+        width=img.width
+        height=img.height
+        fetchpriority="high"
+        decoding="async"
+      )&attributes(attributes)
+    else
+      img(
+        class=img.className
+        src=`${base}${img.name}-${largest}.jpg`
+        alt=img.alt
+        width=img.width
+        height=img.height
+        loading="lazy"
+        decoding="async"
+      )&attributes(attributes)
