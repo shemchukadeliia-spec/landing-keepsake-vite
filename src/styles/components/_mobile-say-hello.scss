@@ -1,0 +1,26 @@
+@use '../abstracts' as *;
+
+.mobile-say-hello {
+  background: var(--color-bg-light);
+  padding: 24px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+
+  @include mq(md) {
+    display: none;
+  }
+
+  &__label {
+    font: 400 #{rem(11)} var(--head);
+    letter-spacing: 1.5px;
+    color: var(--color-muted);
+    margin-bottom: 4px;
+  }
+
+  &__contact {
+    font-size: rem(14);
+    color: var(--color-text-dark);
+  }
+}

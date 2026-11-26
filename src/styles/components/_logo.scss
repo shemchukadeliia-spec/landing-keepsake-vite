@@ -1,0 +1,31 @@
+@use '../abstracts' as *;
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-text-dark);
+  font: 700 #{rem(22)} var(--script);
+
+  @include mq(md) {
+    font-size: rem(26);
+  }
+
+  &__badge {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin-right: 4px;
+    border-radius: 50%;
+    background: var(--color-text-dark);
+    color: var(--color-white);
+    font: 700 #{rem(22)} var(--script);
+
+    @include mq(md) {
+      width: 40px;
+      height: 40px;
+      font-size: rem(26);
+    }
+  }
+}

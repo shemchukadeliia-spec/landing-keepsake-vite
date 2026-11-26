@@ -1,0 +1,22 @@
+@use '../abstracts' as *;
+
+.mobile-drawer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 20px;
+
+  @include mq(md) {
+    display: none;
+  }
+
+  &__btn {
+    width: 100%;
+    gap: 8px;
+
+    &--fav {
+      border-color: var(--color-border);
+      color: var(--color-text-dark);
+    }
+  }
+}

@@ -1,0 +1,41 @@
+@use '../abstracts' as *;
+
+.social-list {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+
+  @include mq(md) {
+    margin-top: 0;
+  }
+
+  &__link {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: var(--color-white);
+    font: 700 #{rem(11)} var(--body);
+
+    &--rss {
+      background: var(--color-social-rss);
+    }
+
+    &--facebook {
+      background: var(--color-social-fb);
+    }
+
+    &--twitter {
+      background: var(--color-social-tw);
+    }
+
+    &--dribbble {
+      background: var(--color-social-dr);
+    }
+
+    &--pinterest {
+      background: var(--color-social-pin);
+    }
+  }
+}
