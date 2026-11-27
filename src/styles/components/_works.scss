@@ -1,0 +1,48 @@
+@use '../abstracts' as *;
+
+.works {
+  position: relative;
+
+  &__radio {
+    @include visually-hidden;
+  }
+
+  &__more {
+    width: 100%;
+    margin: 24px auto 0;
+
+    @include mq(md) {
+      display: flex;
+      width: max-content;
+      min-width: 180px;
+    }
+  }
+
+  &__radio:nth-of-type(1):checked ~ .filters .filters__label:nth-of-type(1),
+  &__radio:nth-of-type(2):checked ~ .filters .filters__label:nth-of-type(2),
+  &__radio:nth-of-type(3):checked ~ .filters .filters__label:nth-of-type(3),
+  &__radio:nth-of-type(4):checked ~ .filters .filters__label:nth-of-type(4),
+  &__radio:nth-of-type(5):checked ~ .filters .filters__label:nth-of-type(5),
+  &__radio:nth-of-type(6):checked ~ .filters .filters__label:nth-of-type(6) {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-white);
+  }
+
+  &__radio:nth-of-type(2):checked ~ .works-grid .works-grid__item:not([data-category='branding']),
+  &__radio:nth-of-type(3):checked ~ .works-grid .works-grid__item:not([data-category='identity']),
+  &__radio:nth-of-type(4):checked ~ .works-grid .works-grid__item:not([data-category='print']),
+  &__radio:nth-of-type(5):checked ~ .works-grid .works-grid__item:not([data-category='web']),
+  &__radio:nth-of-type(6):checked ~ .works-grid .works-grid__item:not([data-category='motion']) {
+    display: none;
+  }
+
+  &__radio:nth-of-type(1):focus-visible ~ .filters .filters__label:nth-of-type(1),
+  &__radio:nth-of-type(2):focus-visible ~ .filters .filters__label:nth-of-type(2),
+  &__radio:nth-of-type(3):focus-visible ~ .filters .filters__label:nth-of-type(3),
+  &__radio:nth-of-type(4):focus-visible ~ .filters .filters__label:nth-of-type(4),
+  &__radio:nth-of-type(5):focus-visible ~ .filters .filters__label:nth-of-type(5),
+  &__radio:nth-of-type(6):focus-visible ~ .filters .filters__label:nth-of-type(6) {
+    @include focus-ring;
+  }
+}

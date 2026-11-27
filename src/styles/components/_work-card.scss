@@ -1,0 +1,70 @@
+@use '../abstracts' as *;
+
+.work-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1 / 0.72;
+  background: var(--color-bg-light);
+
+  @include mq(md) {
+    aspect-ratio: 1 / 0.79;
+  }
+
+  &__img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--color-overlay);
+    color: var(--color-white);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+
+    @include flex-center(column, 6px);
+  }
+
+  &__plus {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color-teal);
+    color: var(--color-white);
+    font-size: rem(26);
+    font-weight: 300;
+    margin-bottom: 4px;
+  }
+
+  &__title {
+    font: 400 #{rem(16)} var(--head);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  &__line {
+    width: 20px;
+    height: 2px;
+    background: var(--color-accent);
+  }
+
+  &__cat {
+    font: 400 #{rem(12)} var(--body);
+    color: var(--color-teal);
+  }
+
+  &:hover &__img,
+  &:focus-visible &__img {
+    transform: scale(1.04);
+  }
+
+  &:hover &__overlay,
+  &:focus-visible &__overlay {
+    opacity: 1;
+  }
+}

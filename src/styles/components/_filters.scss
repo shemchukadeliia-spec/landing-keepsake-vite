@@ -1,0 +1,37 @@
+@use '../abstracts' as *;
+
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+  margin-right: -20px;
+  padding-right: 20px;
+  margin-bottom: 20px;
+  scrollbar-width: none;
+
+  @include mq(md) {
+    position: absolute;
+    top: var(--section-space);
+    right: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__label {
+    padding: 7px 14px;
+    border: 1px solid var(--color-border);
+    background: var(--color-white);
+    color: var(--color-text-dark);
+    font: 400 #{rem(12)} var(--head);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+  }
+}
