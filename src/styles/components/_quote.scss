@@ -1,0 +1,90 @@
+@use '../abstracts' as *;
+
+.quote {
+  background: var(--color-bg-light);
+  padding: 28px 20px;
+
+  @include mq(md) {
+    padding: 36px 40px;
+  }
+
+  &__mark {
+    display: block;
+    font:
+      700 #{rem(44)} / 1 Georgia,
+      serif;
+    color: var(--color-accent);
+    margin-bottom: 8px;
+  }
+
+  &__text {
+    margin-bottom: 22px;
+    color: var(--color-text);
+    font: 300 #{rem(16)} / 1.6 var(--body);
+
+    @include mq(md) {
+      font-size: rem(19);
+    }
+
+    @include mq(lg) {
+      font-size: rem(22);
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__avatar {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--color-teal);
+    color: var(--color-white);
+    font: 400 #{rem(13)} var(--head);
+    flex-shrink: 0;
+  }
+
+  &__name {
+    display: block;
+    font: 400 #{rem(12)} var(--head);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-text-dark);
+  }
+
+  &__role {
+    display: block;
+    font-size: rem(11);
+    color: var(--color-muted);
+  }
+
+  &__dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  &__dot {
+    display: block;
+    width: 8px;
+    height: 2px;
+    background: var(--color-client);
+
+    &--active {
+      width: 18px;
+      background: var(--color-accent);
+    }
+  }
+}

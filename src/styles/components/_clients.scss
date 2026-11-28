@@ -1,0 +1,46 @@
+@use '../abstracts' as *;
+
+.clients {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 12px;
+  text-align: center;
+  align-items: center;
+  padding: 20px 0 32px;
+  color: var(--color-client);
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  &__logo--bold {
+    font: 700 #{rem(18)} var(--head);
+    letter-spacing: 2px;
+  }
+
+  &__logo--italic {
+    font:
+      400 #{rem(20)} Georgia,
+      serif;
+    font-style: italic;
+  }
+
+  &__logo--light {
+    font: 300 #{rem(18)} var(--head);
+    letter-spacing: 4px;
+  }
+
+  &__logo--strong {
+    font: 700 #{rem(18)} var(--body);
+    letter-spacing: 0.5px;
+  }
+
+  &__logo--wide {
+    font: 300 #{rem(17)} var(--head);
+    letter-spacing: 3px;
+  }
+}
