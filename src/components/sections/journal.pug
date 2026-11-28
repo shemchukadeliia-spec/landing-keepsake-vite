@@ -1,0 +1,19 @@
+section#journal.section.container
+  +section-title("From the journal", "Notes on process, case studies and things that inspire us.")
+  .posts
+    each post in journalPosts
+      article.post-card
+        +picture({
+          name: post.image,
+          alt: post.alt,
+          className: "post-card__img",
+          widths: [96, 150],
+          width: 150,
+          height: 150,
+          sizes: "(min-width: 768px) 150px, 96px",
+        })
+        .post-card__body
+          small.post-card__meta #{ post.date } &nbsp;/&nbsp; #{ post.category }
+          h3.post-card__title= post.title
+          p.post-card__excerpt= post.excerpt
+          a.post-card__link(href=post.href) Read more &rsaquo;
