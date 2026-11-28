@@ -1,0 +1,30 @@
+@use '../abstracts' as *;
+
+.footer-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+
+  @include mq(md) {
+    width: 48%;
+  }
+
+  &__title {
+    margin-bottom: 10px;
+    color: var(--color-white);
+    font: 400 #{rem(13)} var(--head);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  &__item {
+    display: block;
+    margin: 6px 0;
+    font-size: rem(12);
+    color: var(--color-footer-muted);
+
+    &:hover {
+      color: var(--color-white);
+    }
+  }
+}
