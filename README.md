@@ -4,7 +4,7 @@
 генерується з Pug, стилі написані на модульному SCSS, CSS обробляє PostCSS (Autoprefixer + Browserslist),
 зображення подаються в AVIF/WebP/JPEG, якість коду перевіряють Prettier, Stylelint, husky та lint-staged.
 
-**Демо:** https://USERNAME.github.io/landing-keepsake-vite/
+**Демо:** https://shemchukadeliia-spec.github.io/landing-keepsake-vite/
 
 ## Вимоги та команди
 
